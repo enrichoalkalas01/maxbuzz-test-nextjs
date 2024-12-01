@@ -15,6 +15,7 @@ import {
 } from "@/components/shadcn/ui/select";
 
 export function DataTablePagination({ table }) {
+    const pageSize = [10, 20, 30, 40, 50];
     return (
         <div className="flex items-center justify-between px-2">
             <div className="flex-1 text-sm text-muted-foreground">
@@ -38,7 +39,7 @@ export function DataTablePagination({ table }) {
                             />
                         </SelectTrigger>
                         <SelectContent side="top">
-                            {[10, 20, 30, 40, 50].map((pageSize) => (
+                            {pageSize.map((pageSize) => (
                                 <SelectItem
                                     key={pageSize}
                                     value={`${pageSize}`}

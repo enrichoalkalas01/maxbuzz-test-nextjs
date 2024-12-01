@@ -18,11 +18,12 @@ export function DataTableToolbar({ table }) {
                 <Input
                     placeholder="Filter tasks..."
                     value={table.getColumn("title")?.getFilterValue() ?? ""}
-                    onChange={(event) =>
+                    onChange={(event) => {
+                        console.log(event.target.value);
                         table
                             .getColumn("title")
-                            ?.setFilterValue(event.target.value)
-                    }
+                            ?.setFilterValue(event.target.value);
+                    }}
                     className="h-8 w-[150px] lg:w-[250px]"
                 />
                 {table.getColumn("status") && (

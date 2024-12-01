@@ -30,6 +30,11 @@ export function DataTable({ columns, data }) {
     const [columnFilters, setColumnFilters] = useState([]);
     const [sorting, setSorting] = useState([]);
 
+    // console.log(sorting);
+    // console.log(columnFilters);
+    // console.log(columnVisibility);
+    // console.log(rowSelection);
+
     const table = useReactTable({
         data,
         columns,

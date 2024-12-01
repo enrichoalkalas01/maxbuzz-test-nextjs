@@ -1,7 +1,11 @@
+import Table from "@/components/generals/tables/test/page";
+
 export default function Page() {
     return (
         <>
-            <section>Page Here</section>
+            <section>
+                <Table />
+            </section>
         </>
     );
 }

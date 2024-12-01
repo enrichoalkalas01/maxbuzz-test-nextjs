@@ -1,19 +1,11 @@
 import { AppSidebar } from "@/components/shadcn/app-sidebar";
-import {
-    Breadcrumb,
-    BreadcrumbItem,
-    BreadcrumbLink,
-    BreadcrumbList,
-    BreadcrumbPage,
-    BreadcrumbSeparator,
-} from "@/components/shadcn/ui/breadcrumb";
 import { Separator } from "@/components/shadcn/ui/separator";
 import {
     SidebarInset,
     SidebarProvider,
     SidebarTrigger,
 } from "@/components/shadcn/ui/sidebar";
-import { Button } from "@/components/shadcn/ui/button";
+import { BreadcrumbWrapper } from "@/components/generals/breadcrumbs/breadcrumb";
 
 export default function LayoutAdmin({ children }) {
     return (
@@ -28,21 +20,7 @@ export default function LayoutAdmin({ children }) {
                                 orientation="vertical"
                                 className="mr-2 h-4"
                             />
-                            <Breadcrumb>
-                                <BreadcrumbList>
-                                    <BreadcrumbItem className="hidden md:block">
-                                        <BreadcrumbLink href="#">
-                                            Building Your Application
-                                        </BreadcrumbLink>
-                                    </BreadcrumbItem>
-                                    <BreadcrumbSeparator className="hidden md:block" />
-                                    <BreadcrumbItem>
-                                        <BreadcrumbPage>
-                                            Data Fetching
-                                        </BreadcrumbPage>
-                                    </BreadcrumbItem>
-                                </BreadcrumbList>
-                            </Breadcrumb>
+                            <BreadcrumbWrapper />
                         </div>
                     </header>
                     <section className="w-full px-4">{children}</section>

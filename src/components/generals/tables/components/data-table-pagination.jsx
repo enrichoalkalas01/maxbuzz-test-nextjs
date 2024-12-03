@@ -1,3 +1,5 @@
+"use client";
+
 import {
     ChevronLeft,
     ChevronRight,
@@ -15,7 +17,7 @@ import {
 } from "@/components/shadcn/ui/select";
 
 export function DataTablePagination({ table }) {
-    const pageSize = [10, 20, 30, 40, 50];
+    const pageSize = [1, 3, 5, 10, 20, 30, 40, 50];
     return (
         <div className="flex items-center justify-between px-2">
             <div className="flex-1 text-sm text-muted-foreground">

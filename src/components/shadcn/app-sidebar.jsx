@@ -5,13 +5,9 @@ import {
     AudioWaveform,
     BookOpen,
     Bot,
-    Command,
-    Frame,
     GalleryVerticalEnd,
-    Map,
-    PieChart,
-    Settings2,
-    SquareTerminal,
+    PackageSearch,
+    Users,
 } from "lucide-react";
 
 import { NavMain } from "@/components/shadcn/nav-main";
@@ -44,12 +40,32 @@ const data = {
         {
             title: "Products",
             url: "#",
-            icon: SquareTerminal,
+            icon: PackageSearch,
             isActive: true,
             items: [
                 {
                     title: "List Data",
                     url: "/admin/products",
+                },
+                {
+                    title: "Create Data",
+                    url: "/admin/products/create",
+                },
+            ],
+        },
+        {
+            title: "Users",
+            url: "#",
+            icon: Users,
+            isActive: false,
+            items: [
+                {
+                    title: "List Data",
+                    url: "/admin/users",
+                },
+                {
+                    title: "Create Data",
+                    url: "/admin/users/create",
                 },
             ],
         },

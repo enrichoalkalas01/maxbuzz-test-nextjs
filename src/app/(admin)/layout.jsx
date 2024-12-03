@@ -6,6 +6,8 @@ import {
     SidebarTrigger,
 } from "@/components/shadcn/ui/sidebar";
 import { BreadcrumbWrapper } from "@/components/generals/breadcrumbs/breadcrumb";
+import { WrapperDialog } from "@/components/generals/modals/wrapper-diialog";
+import { Toaster } from "sonner";
 
 export default function LayoutAdmin({ children }) {
     return (
@@ -23,7 +25,11 @@ export default function LayoutAdmin({ children }) {
                             <BreadcrumbWrapper />
                         </div>
                     </header>
-                    <section className="w-full px-4">{children}</section>
+                    <section className="w-full px-4">
+                        {children}
+                        <Toaster expand richColors position="top-right" />
+                        <WrapperDialog />
+                    </section>
                 </SidebarInset>
             </SidebarProvider>
         </>

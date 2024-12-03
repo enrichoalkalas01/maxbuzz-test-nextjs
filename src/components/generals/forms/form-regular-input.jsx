@@ -19,6 +19,7 @@ export const FormRegularInput = ({
     className = null,
     classNameInput = null,
     classNameLabel = null,
+    decimal = "1",
 }) => {
     return (
         <>
@@ -38,6 +39,7 @@ export const FormRegularInput = ({
                                         placeholder={placeholder}
                                         disabled={disable}
                                         type={type}
+                                        step={decimal}
                                         {...field}
                                     />
                                 </FormControl>

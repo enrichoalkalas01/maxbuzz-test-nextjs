@@ -1,10 +1,14 @@
-import Table from "@/components/generals/tables/test/page";
+import TableStatic from "@/components/generals/tables/table-static";
+import { columns } from "@/components/generals/tables/pages/products/columns";
+import { getListData } from "@/utils/api/products";
 
-export default function Page() {
+export default async function Page() {
+    let data = await getListData({ page: 1, size: 5 });
+
     return (
         <>
             <section>
-                <Table />
+                <TableStatic columns={columns} data={data.data} />
             </section>
         </>
     );

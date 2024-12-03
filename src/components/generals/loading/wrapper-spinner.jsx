@@ -1,0 +1,24 @@
+"use client";
+
+import { useLoadingStore } from "@/utils/stores/loading";
+
+export default function WrapperSpinner({ children }) {
+    const { spinner_status } = useLoadingStore();
+    return (
+        <>
+            <div
+                className={`flex h-full w-full items-center justify-center rounded-md absolute top-0 left-0 bg-slate-200 bg-opacity-50 ${
+                    spinner_status ? "" : "hidden"
+                }`}
+            >
+                <div className="flex flex-col items-center space-y-4">
+                    <div className="animate-spin rounded-full border-4 border-gray-300 border-t-gray-900 h-12 w-12" />
+                    <p className="text-gray-500 dark:text-gray-400">
+                        Loading...
+                    </p>
+                </div>
+            </div>
+            {children}
+        </>
+    );
+}

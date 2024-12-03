@@ -4,10 +4,7 @@ import { X } from "lucide-react";
 
 import { Button } from "@/components/shadcn/ui/button";
 import { Input } from "@/components/shadcn/ui/input";
-import { DataTableViewOptions } from "@/components/generals/tables/test/components/data-table-view-options";
-
-import { priorities, statuses } from "../data/data";
-import { DataTableFacetedFilter } from "./data-table-faceted-filter";
+import { DataTableViewOptions } from "@/components/generals/tables/components/data-table-view-options";
 
 export function DataTableToolbar({ table }) {
     const isFiltered = table.getState().columnFilters.length > 0;
@@ -17,29 +14,16 @@ export function DataTableToolbar({ table }) {
             <div className="flex flex-1 items-center space-x-2">
                 <Input
                     placeholder="Filter tasks..."
-                    value={table.getColumn("title")?.getFilterValue() ?? ""}
+                    value={table.getColumn("name")?.getFilterValue() ?? ""}
                     onChange={(event) => {
                         console.log(event.target.value);
                         table
-                            .getColumn("title")
+                            .getColumn("name")
                             ?.setFilterValue(event.target.value);
                     }}
                     className="h-8 w-[150px] lg:w-[250px]"
                 />
-                {table.getColumn("status") && (
-                    <DataTableFacetedFilter
-                        column={table.getColumn("status")}
-                        title="Status"
-                        options={statuses}
-                    />
-                )}
-                {table.getColumn("priority") && (
-                    <DataTableFacetedFilter
-                        column={table.getColumn("priority")}
-                        title="Priority"
-                        options={priorities}
-                    />
-                )}
+
                 {isFiltered && (
                     <Button
                         variant="ghost"

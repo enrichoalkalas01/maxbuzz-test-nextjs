@@ -1,6 +1,7 @@
 "use client";
 
 import ProductList from "@/components/homepages/products/product-list";
+import ProductPagination from "@/components/homepages/products/product-pagination";
 
 export default function Page() {
     return (
@@ -8,6 +9,9 @@ export default function Page() {
             <section className="w-full">
                 <div className="w-full">
                     <ProductList />
+                </div>
+                <div className="pt-6">
+                    <ProductPagination />
                 </div>
             </section>
         </>

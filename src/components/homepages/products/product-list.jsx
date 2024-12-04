@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import ProductCard from "./product-card";
 
 import { getListData } from "@/utils/api/products";
+import { useShopStore } from "@/utils/stores/shop";
 
 const ProductList = () => {
     const [products, setProducts] = useState([
@@ -42,12 +43,16 @@ const ProductList = () => {
         },
     ]);
     const [isLoading, setIsLoading] = useState(true);
+    const { pagination } = useShopStore();
 
     useEffect(() => {
         const fetchProducts = async () => {
             try {
                 setIsLoading(true);
-                const data = await getListData({ page: 1, size: 4 });
+                const data = await getListData({
+                    page: pagination.page,
+                    size: pagination.size,
+                });
                 console.log(data);
                 setProducts(data.data || []);
             } catch (error) {
@@ -58,7 +63,7 @@ const ProductList = () => {
         };
 
         fetchProducts();
-    }, []);
+    }, [pagination.page, pagination.size]);
 
     return (
         <div className="w-full grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 sm:gap-4 md:gap-4 lg:gap-5 xl:gap-6">

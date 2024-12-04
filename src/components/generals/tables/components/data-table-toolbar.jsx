@@ -6,7 +6,7 @@ import { Button } from "@/components/shadcn/ui/button";
 import { Input } from "@/components/shadcn/ui/input";
 import { DataTableViewOptions } from "@/components/generals/tables/components/data-table-view-options";
 
-export function DataTableToolbar({ table }) {
+export function DataTableToolbar({ table, searchName }) {
     const isFiltered = table.getState().columnFilters.length > 0;
 
     return (
@@ -14,11 +14,11 @@ export function DataTableToolbar({ table }) {
             <div className="flex flex-1 items-center space-x-2">
                 <Input
                     placeholder="Filter tasks..."
-                    value={table.getColumn("name")?.getFilterValue() ?? ""}
+                    value={table.getColumn(searchName)?.getFilterValue() ?? ""}
                     onChange={(event) => {
                         console.log(event.target.value);
                         table
-                            .getColumn("name")
+                            .getColumn(searchName)
                             ?.setFilterValue(event.target.value);
                     }}
                     className="h-8 w-[150px] lg:w-[250px]"

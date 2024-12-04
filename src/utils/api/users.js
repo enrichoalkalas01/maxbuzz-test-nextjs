@@ -17,7 +17,7 @@ export const getDetailData = async ({ id = null }) => {
         throw {
             name: "Error",
             status: error.status || 500,
-            message: error.message || "Failed to fetch data!",
+            message: error.response.data.message || error.message,
         };
     }
 };
@@ -36,8 +36,11 @@ export const getListData = async ({ page = 1, size = 5 }) => {
         let getData = await Axios(config);
         return getData.data;
     } catch (error) {
-        console.log(error);
-        return false;
+        throw {
+            name: "Error",
+            status: error.status || 500,
+            message: error.response.data.message || error.message,
+        };
     }
 };
 
@@ -56,8 +59,11 @@ export const createData = async ({ data = {} }) => {
         let sendData = await Axios(config);
         return sendData.data;
     } catch (error) {
-        console.log(error);
-        return false;
+        throw {
+            name: "Error",
+            status: error.status || 500,
+            message: error.response.data.message || error.message,
+        };
     }
 };
 
@@ -76,8 +82,11 @@ export const updateData = async ({ data = {}, id = null }) => {
         let updateData = await Axios(config);
         return updateData.data;
     } catch (error) {
-        console.log(error);
-        return false;
+        throw {
+            name: "Error",
+            status: error.status || 500,
+            message: error.response.data.message || error.message,
+        };
     }
 };
 
@@ -95,7 +104,10 @@ export const deleteData = async ({ data = {}, id = null }) => {
         let deleteData = await Axios(config);
         return true;
     } catch (error) {
-        console.log(error);
-        return false;
+        throw {
+            name: "Error",
+            status: error.status || 500,
+            message: error.response.data.message || error.message,
+        };
     }
 };

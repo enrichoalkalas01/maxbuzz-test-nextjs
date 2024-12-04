@@ -8,6 +8,7 @@ import {
     GalleryVerticalEnd,
     PackageSearch,
     Users,
+    ShoppingBasket,
 } from "lucide-react";
 
 import { NavMain } from "@/components/shadcn/nav-main";
@@ -50,6 +51,22 @@ const data = {
                 {
                     title: "Create Data",
                     url: "/admin/products/create",
+                },
+            ],
+        },
+        {
+            title: "Orders",
+            url: "#",
+            icon: ShoppingBasket,
+            isActive: true,
+            items: [
+                {
+                    title: "List Data",
+                    url: "/admin/orders",
+                },
+                {
+                    title: "Create Data",
+                    url: "/admin/orders/create",
                 },
             ],
         },

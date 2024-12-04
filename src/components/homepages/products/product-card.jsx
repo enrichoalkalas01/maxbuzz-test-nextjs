@@ -2,6 +2,10 @@ import React from "react";
 import { Button } from "@/components/shadcn/ui/button";
 import { Star } from "lucide-react";
 import { currencyFormatToIDR } from "@/utils/tools/currency";
+import { toast } from "sonner";
+
+import { createData } from "@/utils/api/orders";
+import { useUserStore } from "@/utils/stores/user";
 
 const ProductCard = ({
     image = null,
@@ -10,7 +14,36 @@ const ProductCard = ({
     oldPrice = null,
     rating = null,
     sold = null,
+    id = null,
 }) => {
+    const { user } = useUserStore();
+    const handleCart = async (id) => {
+        try {
+            console.log(user);
+            let DataPassing = {
+                user_id: user.id,
+                product_id: id,
+            };
+
+            if (!DataPassing.user_id) {
+                throw {
+                    name: "Failed",
+                    status: 400,
+                    message:
+                        "You must be login first if you want to order product!",
+                };
+            }
+
+            let create = await createData({ data: DataPassing });
+            console.log(create);
+
+            toast.success("Success to order product!");
+        } catch (error) {
+            console.log(error);
+            toast.error(error.message || "Failed to order product!");
+        }
+    };
+
     return (
         <div className="w-full border rounded-lg shadow-md p-4">
             <div className="w-full h-40 bg-gray-200 flex items-center justify-center rounded-md overflow-hidden">
@@ -58,8 +91,12 @@ const ProductCard = ({
                     )}
                 </div>
 
-                <Button variant="secondary" className="mt-2 w-full">
-                    Add to Cart
+                <Button
+                    variant="secondary"
+                    className="mt-2 w-full"
+                    onClick={() => handleCart(id)}
+                >
+                    Buy Product
                 </Button>
             </div>
         </div>
